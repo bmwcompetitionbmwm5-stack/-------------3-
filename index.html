@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIT Onlayn Kurs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #0d0d0d;
+  color: #fff;
+}
+
+header {
+  background: #1f1f1f;
+  color: #ff4d4d;
+  padding: 20px 0;
+  text-align: center;
+  text-shadow: 0 0 5px #ff4d4d;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #111;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #ff1a1a, inset 0 0 10px #ff4d4d;
+  padding: 20px;
+  margin-bottom: 20px;
+  position: relative;
+  border: 1px solid #ff1a1a;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+  color: #ff4d4d;
+  text-shadow: 0 0 3px #ff4d4d;
+}
+
+.card p {
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #ff6666;
+}
+
+.old-price {
+  text-decoration: line-through;
+  opacity: 0.6;
+  margin-left: 10px;
+  font-weight: 500;
+  color: #ff9999;
+}
+
+.btn {
+  background: #ff1a1a;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #ff4d4d;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
+}
+
+.modal.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #111;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  border: 1px solid #ff1a1a;
+  box-shadow: 0 0 15px #ff4d4d;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  color: #ff4d4d;
+  margin-bottom: 15px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ff1a1a;
+  background: #222;
+  color: white;
+}
+
+.modal-content h2.tabrik {
+  font-size: 2rem;
+  color: #34d399;
+  margin-bottom: 20px;
+}
+
+.btn-small {
+  padding: 8px 15px;
+  font-size: 0.9rem;
+}
+
+.answer-btn {
+  margin-top: 5px;
+  background: #222;
+  border: 1px solid #ff1a1a;
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  display: block;
+  color: white;
+  width: 100%;
+  text-align: left;
+}
+
+.answer-btn:hover {
+  background: #333;
+}
+
+.answer-btn.correct {
+  background: #34d399;
+  color: white;
+}
+
+.answer-btn.wrong {
+  background: #f87171;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 15px;
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+  header p {
+    font-size: 0.9rem;
+  }
+  .price {
+    font-size: 1.2rem;
+  }
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.3rem;
+  }
+  header p {
+    font-size: 0.8rem;
+  }
+  .price {
+    font-size: 1rem;
+  }
+  .btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AIT Onlayn Kurs</h1>
+  <p>Frontend va AIT bilimlaringizni oshiring! Hacker-style dizayn.</p>
+</header>
+
+<div class="container">
+
+  <!-- Registratsiya modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <h2>Registratsiya</h2>
+      <p>Iltimos, email va parolingizni kiriting:</p>
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Parol">
+      <button class="btn" onclick="registerUser()">Kirish</button>
+      <button class="btn" style="background: #555;" onclick="closeModal('registerModal')">Yopish</button>
+    </div>
+  </div>
+
+  <!-- Rozilik modal -->
+  <div id="agreementModal" class="modal">
+    <div class="modal-content">
+      <h2>Shartlarni o'qing:</h2>
+      <div id="agreements" style="margin: 10px 0; line-height: 1.5; max-height: 400px; overflow-y: auto;"></div>
+      <div style="margin-top: 20px; text-align: center;">
+        <button class="btn btn-small" onclick="acceptAgreement()">Roziman</button>
+        <button class="btn btn-small" style="background: #555;" onclick="declineAgreement()">Rozi emasman</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabrik modal -->
+  <div id="congratsModal" class="modal">
+    <div class="modal-content" style="text-align: center;">
+      <h2 class="tabrik" id="congratsTitle">Tabrik!</h2>
+      <div style="margin-top: 20px;">
+        <a id="congratsLink" href="#" class="btn" target="_blank">Telegramga o'tish</a>
+        <button class="btn" style="background: #555;" onclick="closeModal('congratsModal')">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test modal -->
+  <div id="testModal" class="modal">
+    <div class="modal-content">
+      <h2>AIT Frontend Test</h2>
+      <div id="testQuestion" style="margin: 15px 0; font-weight: 600;"></div>
+      <div id="testAnswers" style="margin: 10px 0;"></div>
+      <div id="testResult" style="margin-top: 15px; font-weight: bold;"></div>
+      <button class="btn" onclick="closeTest()" style="margin-top: 10px;">Testni yopish</button>
+    </div>
+  </div>
+
+  <div id="courses">
+
+    <!-- Umumiy Dars -->
+    <div class="card">
+      <h2>Umumiy Onlayn Dars</h2>
+      <p>Bu kurs barcha foydalanuvchilar uchun. Siz AIT asoslarini, HTML, CSS va JavaScript bilan tanishasiz. Video darslar va testlar bilan bilimlaringiz mustahkamlanadi.</p>
+      <button class="btn" onclick="openRegister('general')">Darsga registratsiya qilish</button>
+    </div>
+
+    <!-- Shaxsiy 1 Kishilik Dars -->
+    <div class="card">
+      <h2>Shaxsiy 1 Kishilik Onlayn Dars</h2>
+      <p>Bu dars shaxsiy e'tibor bilan o'tiladi. Siz bilan birga masalalarni yechamiz, amaliy mashg'ulotlar orqali bilimlaringizni chuqurlashtiramiz.</p>
+      <button class="btn" onclick="openRegister('personal')">Darsga registratsiya qilish</button>
+      <p style="font-size: 0.9rem; color: #ffcc00; margin-top: 5px;">Yaxshi kelishsayiz, skidkasi bor.</p>
+    </div>
+
+    <!-- AIT Frontend Test -->
+    <div class="card">
+      <h2>AIT Frontend Test</h2>
+      <p style="color: #34d399; font-weight: 700; margin-bottom: 10px;">
+        Agar testdan 12 tadan ko'p savolni to'g'ri yechsangiz, pulingizni qaytaramiz!
+      </p>
+      <p>15 ta eng qiyin testni yeching va bilimlaringizni sinab ko'ring.</p>
+      <div class="price">$1.5 <span class="old-price">$5</span></div>
+      <button class="btn" onclick="openRegister('test')">Testga kirish</button>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2025 Arzon Vafo Kazo. Barcha huquqlar himoyalangan.
+</footer>
+
+<script>
+// Global o'zgaruvchilar
+let currentSection = '';
+const lessonGaps = [
+  "Bu kursda siz HTML bo'yicha asosiy bilimlardan tortib murakkab strukturalargacha o'rganasiz.",
+  "CSS orqali sahifalarni bezash, layoutlar, responsiv dizaynlar yasaladi.",
+  "JavaScript bo'yicha funksiyalar, metodlar, DOM manipulyatsiya, eventlar, API bilan ishlash.",
+  "Asinxron kodlar, promise va async/await haqida chuqur bilimlar olasiz.",
+  "Barcha darslar amaliy mashqlar bilan o'tiladi.",
+  "Siz real loyihalar ustida ishlaysiz, xatolarni tahlil qilasiz, optimallashtirishni o'rganasiz.",
+  "HTML semantikasi, SEO friendly strukturalar, toza kod yozish qoidalari o'rganiladi.",
+  "CSS flexbox, grid, animation, transition, transform kabi imkoniyatlar chuqur o'rgatiladi.",
+  "JavaScriptda massivlar, obyektlar, funksional yondashuvlar bilan ishlash ko'nikmasi mustahkamlanadi.",
+  "Siz interaktiv UI yaratish, oddiy o'yinlar, kalkulyatorlar, form validatsiya kabi amaliy loyihalar qilasiz.",
+  "Darslar davomida sizni real frontend developer yo'liga tayyorlaymiz.",
+  "Jarayonda GitHub, VS Code, Chrome DevToolsdan foydalanish o'rgatiladi."
+];
+
+// 100 ta gap qilish uchun
+while (lessonGaps.length < 100) {
+  lessonGaps.push(...lessonGaps);
+}
+lessonGaps.length = 100;
+
+// Test savollari
+const testQuestions = [
+  { q: "HTML5da formalarni serverga yuborish uchun qaysi method ishlatiladi?", a: ["SEND", "GET", "POST"], correct: 2 },
+  { q: "CSS specificity qoidasi qanday ishlaydi?", a: ["Tag>Class>Id>Inline", "Class>Tag>Id>Inline", "Inline>Id>Class>Tag"], correct: 0 },
+  { q: "JSda closure nima?", a: ["Massivni sort qilish", "Event listener", "Funksiya ichida funksiya yaratish"], correct: 2 },
+  { q: "JSda async/await qanday ishlaydi?", a: ["Kod parallel ishlaydi", "Kod sinxron tarzda kutadi", "Kodni bloklaydi"], correct: 1 },
+  { q: "DOMda childNodes va children farqi?", a: ["childNodes faqat element, children text", "Hech qaysi", "childNodes text + element, children faqat element"], correct: 2 },
+  { q: "Flexboxda align-items: stretch nima qiladi?", a: ["Elementlarni markazga joylashtiradi", "Elementlarni o'lchamini o'zgartirmaydi", "Elementlarni bo'sh joyga tarqatadi"], correct: 2 },
+  { q: "Gridda auto-fill va auto-fit farqi?", a: ["Hech farqi yo'q", "Auto-fit bo'sh joyni to'ldiradi, auto-fill moslashtiradi", "Auto-fill bo'sh joyni to'ldiradi, auto-fit moslashtiradi"], correct: 2 },
+  { q: "JS map() va forEach() farqi?", a: ["forEach yangi massiv qaytaradi, map qaytarmaydi", "map yangi massiv qaytaradi, forEach qaytarmaydi", "Hech qaysi"], correct: 1 },
+  { q: "Event delegation nima?", a: ["JS funksiyasi", "Parent orqali child eventni ushlash", "Har bir elementga event berish"], correct: 1 },
+  { q: "JSda prototype chain nima?", a: ["Elementlarni qo'shadi", "Massivni sort qiladi", "Obyektlar meros oladi"], correct: 2 },
+  { q: "CSS variable qanday ishlaydi?", a: ["--var nomi: qiymat; var(--var)", "Hech biri", "$var nomi: qiymat;"], correct: 0 },
+  { q: "JS hoisting nima?", a: ["Kod bajarilmaydi", "Funksiya va var deklaratsiyasi yuqoriga ko'tariladi", "Element DOM ga qo'shiladi"], correct: 1 },
+  { q: "LocalStorage vs SessionStorage farqi?", a: ["Session doim saqlaydi, Local vaqtinchalik", "Local saqlaydi, Session vaqtinchalik", "Hech biri"], correct: 1 },
+  { q: "CSS pseudo-element ::after qachon ishlatiladi?", a: ["Hech qachon", "Element oxirida content qo'shish", "Element boshlanishida content qo'shish"], correct: 1 },
+  { q: "JS event loop qanday ishlaydi?", a: ["Parallel bajaradi", "Call stack + callback queue orqali", "Hech qaysi"], correct: 1 },
+];
+
+let currentTestIndex = 0, score = 0;
+
+// Modallarni boshqarish
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove('active');
+}
+
+function openModal(modalId) {
+  document.getElementById(modalId).classList.add('active');
+}
+
+// Registratsiya funksiyasi
+function openRegister(section) {
+  currentSection = section;
+  if (section === 'test') {
+    openTest();
+  } else {
+    openModal('registerModal');
+  }
+}
+
+function registerUser() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  
+  if (email && password) {
+    closeModal('registerModal');
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+    showAgreement();
+  } else {
+    alert('Iltimos, email va parolni kiriting!');
+  }
+}
+
+// Rozilik shartlarini ko'rsatish
+function showAgreement() {
+  const agreementsDiv = document.getElementById('agreements');
+  agreementsDiv.innerHTML = '';
+  
+  lessonGaps.forEach((gap, i) => {
+    const p = document.createElement('p');
+    p.innerHTML = `<strong>${i + 1}.</strong> ${gap}`;
+    agreementsDiv.appendChild(p);
+  });
+  
+  openModal('agreementModal');
+}
+
+function acceptAgreement() {
+  closeModal('agreementModal');
+  
+  const title = document.getElementById('congratsTitle');
+  const link = document.getElementById('congratsLink');
+  
+  if (currentSection === 'personal') {
+    title.innerText = "Tabriklaymiz! Siz shaxsiy darsga qo'shildiz.";
+    link.href = "https://t.me/Dd_loz";
+    link.innerText = "Shaxsiy lichkamga o'tish";
+  } else if (currentSection === 'general') {
+    title.innerText = "Tabriklaymiz! Siz umumiy darsga qo'shildiz.";
+    link.href = "https://t.me/+9guCAVE6oPA5YWNi";
+    link.innerText = "Telegram kanalimizga o'tish";
+  }
+  
+  openModal('congratsModal');
+}
+
+function declineAgreement() {
+  alert("Siz rozi bo'lmadingiz, registratsiya bekor qilindi.");
+  closeModal('agreementModal');
+}
+
+// Test funksiyalari
+function openTest() {
+  currentTestIndex = 0;
+  score = 0;
+  openModal('testModal');
+  showTestQuestion();
+}
+
+function showTestQuestion() {
+  const qDiv = document.getElementById('testQuestion');
+  const aDiv = document.getElementById('testAnswers');
+  const resultDiv = document.getElementById('testResult');
+  
+  resultDiv.innerHTML = '';
+  
+  if (currentTestIndex < testQuestions.length) {
+    const q = testQuestions[currentTestIndex];
+    qDiv.innerText = `${currentTestIndex + 1}. ${q.q}`;
+    aDiv.innerHTML = '';
+    
+    q.a.forEach((ans, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'answer-btn';
+      btn.innerText = ans;
+      btn.onclick = function () {
+        if (i === q.correct) {
+          btn.classList.add('correct');
+          score++;
+        } else {
+          btn.classList.add('wrong');
+        }
+        
+        // Barcha tugmalarni o'chirib qo'yish
+        const allButtons = aDiv.querySelectorAll('button');
+        allButtons.forEach(b => b.disabled = true);
+        
+        setTimeout(() => {
+          currentTestIndex++;
+          showTestQuestion();
+        }, 800);
+      };
+      aDiv.appendChild(btn);
+    });
+  } else {
+    qDiv.innerText = "Test tugadi!";
+    aDiv.innerHTML = '';
+    resultDiv.innerHTML = `Siz <strong>${score} / ${testQuestions.length}</strong> ta to'g'ri javob berdingiz.`;
+    
+    if (score > 12) {
+      resultDiv.innerHTML += `<p style='color: #34d399; font-weight: 700; margin-top: 10px;'>✅ 12 tadan ko'p yechganingiz uchun pulingiz qaytariladi!</p>`;
+    }
+  }
+}
+
+function closeTest() {
+  closeModal('testModal');
+}
+
+// Tashqarida modal yopish uchun
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('modal')) {
+    e.target.classList.remove('active');
+  }
+});
+</script>
+
+</body>
+</html>
